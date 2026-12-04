@@ -1,5 +1,5 @@
 // Nuby's Nest offline cache. To publish an update, change the version number below.
-const CACHE = 'nubys-nest-v1';
+const CACHE = 'nubys-nest-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
