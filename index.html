@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuby’s Nest</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#342631">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f5;--nav:#f3f6f5;--card:#fff;--tx:#18262b;--mu:#62767b;--ac:#b3305f;--on:#fff;--bd:#d8e2e0;--chip:#e5eeec;--inc:#1b7a3d;--exc:#b3261e;--fs:14px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#342631;--nav:#0f1517;--card:#182125;--tx:#e6eeee;--mu:#93a8ac;--ac:#e6779f;--on:#2b0b17;--bd:#2a373b;--chip:#233035;--inc:#7bd88f;--exc:#ff8f86}}
+:root[data-theme="dark"]{--bg:#342631;--nav:#0f1517;--card:#182125;--tx:#e6eeee;--mu:#93a8ac;--ac:#e6779f;--on:#2b0b17;--bd:#2a373b;--chip:#233035;--inc:#7bd88f;--exc:#ff8f86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+[hidden]{display:none!important}
+header,.bar,.rtop{display:flex;gap:8px;align-items:center;padding:10px 14px}
+header{justify-content:space-between;padding-top:14px}
+h1{font:700 1.45rem/1.1 Georgia,"Times New Roman",serif;margin:0}
+h3{font-size:.95rem;margin:18px 0 6px}
+.btn,select,input{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px}
+.btn{cursor:pointer;white-space:nowrap}.pri{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.btn:disabled{opacity:.4}
+.bar input[type=search]{flex:1;min-width:0}
+.bar select{max-width:7.5rem}
+#msg{padding:0 14px;color:var(--mu);font-size:.9rem}
+#act{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px}
+.pg{height:5px;background:var(--chip);border-radius:3px;margin-top:6px}.pg i{display:block;height:100%;background:var(--ac);border-radius:3px}.cr{display:flex;gap:10px;overflow-x:auto;padding:0 14px 8px}.cr .card{min-width:14rem;flex:none}.card.sel{outline:2px solid var(--ac)}#selbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}#selbar input,#selbar select{flex:1 1 100%;min-width:0}#selbar .btn{flex:1}
+textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%;resize:vertical}
+.case{background:#6b1d26;padding:10px;border-radius:6px;box-shadow:inset 0 0 0 3px #84303a}.shelf{background:#efeeea;margin-bottom:10px;padding:12px 8px 0;display:flex;align-items:flex-end;gap:4px;min-height:150px;border-bottom:12px solid #7b2a33;box-shadow:inset 0 -8px 10px rgba(0,0,0,.08)}.shelf:last-child{margin-bottom:0}.bk{border:0;padding:0;margin:0;font:inherit;border-radius:2px 2px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;flex:none;outline:1px solid rgba(40,50,80,.4);box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.3)}.bk span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px/1.1 Georgia,serif;color:#3b2a2a;max-height:calc(100% - 22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk.rd::before{content:"";position:absolute;top:0;left:50%;margin-left:-4px;width:8px;height:16px;background:#e6779f;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.brand{font:700 1.05rem/1.2 Georgia,serif;color:var(--ac)}
+#list .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.rmp{display:grid;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.logo{flex:none;height:66px;width:auto;margin-top:8px}.hhd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.hhd>div{padding-top:8px}body.rdr{--bg:var(--nav)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}.stat .n{font:700 1.9rem Georgia,serif}.rc{display:flex;gap:12px;align-items:center}.th{flex:none;width:40px;height:56px;border-radius:3px 3px 0 0;box-shadow:inset -3px 0 0 rgba(0,0,0,.15)}.rc .bd{flex:1;min-width:0}.hh{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}.hh button{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer}.tabs .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--mu);font:inherit;font-size:.74rem;padding:4px 0;cursor:pointer}.tabs .tab.on{color:var(--ac);font-weight:600}
+.tabs{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--nav);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}body.tb{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}body.sel #tabs{display:none}.tabs .btn{flex:1}.tabs .btn.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+#cols{padding:4px 14px 0}.crow{display:flex;gap:8px;padding:0 14px 8px}.crow input{flex:1;min-width:0}
+#list{padding:6px 14px 40px;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;cursor:pointer;position:relative}
+.card .t{font:600 1.08rem/1.25 Georgia,serif;padding-right:4.5rem}
+.s{color:var(--mu);font-size:.88rem}.ac{color:var(--ac)}
+.st{position:absolute;top:12px;right:12px;font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--chip)}
+.st.reading{background:var(--ac);color:var(--on)}.st.read{border:1px solid var(--ac);background:none;color:var(--ac)}
+.chip{font:inherit;font-size:.86rem;background:var(--chip);color:var(--tx);border:1px solid transparent;border-radius:99px;padding:4px 11px;margin:0 6px 6px 0;cursor:pointer}
+.chip i{font-style:normal;color:var(--mu);margin-left:3px}
+.chip.inc{border-color:var(--inc);color:var(--inc)}.chip.exc{border-color:var(--exc);color:var(--exc);text-decoration:line-through}
+.v{max-width:46rem;margin:0 auto}
+.pad{padding:6px 14px 40px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.tq{width:100%;margin-bottom:8px}
+.sum{background:var(--card);border-left:3px solid var(--ac);padding:8px 12px;border-radius:6px;font-size:.95rem}
+.empty{padding:40px 22px;text-align:center;color:var(--mu)}
+.rtop{border-bottom:1px solid var(--bd)}
+.rtop select{flex:1;min-width:0}
+#txt{font:var(--fs)/1.75 Georgia,"Times New Roman",serif;padding:8px 18px 24px}
+#txt p{margin:0 0 1em}#txt h2.ct{font-size:1.2em;margin:.6em 0 1em}
+.rbot{border-top:1px solid var(--bd);display:flex;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.rbot .btn{flex:1}.rbot span{color:var(--mu);min-width:4.5rem;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:99px;z-index:20;font-size:.9rem}
+</style></head><body>
+
+<div id="tabs" class="v tabs"><button id="t-home" class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button><button id="t-lib" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M9 4v16M14 6l5 14"/></svg><span>Library</span></button><button id="t-up" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Import</span></button><button id="t-col" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg><span>Collections</span></button><button id="t-st" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Stats</span></button></div>
+<div id="lib" class="v">
+<header><div><div class="brand">Nuby’s Nest</div><h1>Library</h1></div><button id="selb" class="btn">Select</button></header>
+<div class="bar"><input id="q" type="search" placeholder="Search title, author, tags"><button id="fb" class="btn">Filters</button><select id="sort"><option value="added">Newest</option><option value="title">Title</option><option value="words">Longest</option></select></div>
+<div id="act"></div><div style="padding:0 14px 6px"><button id="pick" class="btn">Pick something for me</button></div>
+<div id="flt" class="pad" hidden></div>
+<div id="list"></div>
+</div>
+
+<div id="det" class="v pad" hidden></div>
+<div id="hv" class="v pad"></div>
+<div id="upv" class="v pad" hidden><div class="brand" style="margin-top:8px">Nuby’s Nest</div><h1 style="padding:0 0 10px">Import fics</h1><p class="s">Add EPUB or HTML files you downloaded from AO3. Tags, series, chapters and word counts are read automatically, and you can pick many files at once.</p><label class="btn pri" style="display:block;text-align:center;padding:26px 12px;margin:14px 0">Choose files<input id="file2" type="file" accept=".epub,.html,.htm" multiple hidden></label><div id="msg" class="s"></div><h3 style="margin-top:22px">Backup and restore</h3><p class="s">Full backup: your whole library, including the fic text. Small backup: everything except the fic text (favorites, notes, read counts, progress, collections and tags). To restore a small backup, import your fic files first, then restore it here.</p><button id="bkb" class="btn" style="width:100%;margin:8px 0">Save a full backup</button><button id="bks" class="btn" style="width:100%;margin:0 0 8px">Save a small backup (no fic text)</button><label class="btn" style="display:block;text-align:center">Restore from a backup<input id="rst" type="file" accept=".json,application/json" hidden></label></div>
+<div id="rav" class="v pad" hidden></div>
+<div id="colv" class="v pad" hidden></div>
+<div id="stv" class="v pad" hidden></div>
+<div id="srx" class="v" hidden><div class="pad" id="srxh"></div><div id="srxl" style="padding:0 14px 40px;display:grid;gap:10px"></div></div>
+<div id="colx" class="v" hidden><div class="pad" id="colxh"></div><div id="colxl" style="padding:0 14px 40px;display:grid;gap:10px"></div></div>
+
+<div id="rd" class="v" hidden>
+<div class="rtop"><button id="rback" class="btn">Back</button><select id="csel"></select><button id="rmenu" class="btn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><div id="rmpanel" class="rmp" hidden><div class="row"><button id="fm" class="btn">A−</button><button id="fp" class="btn">A+</button></div><button id="th" class="btn">Theme</button><button id="rinfo" class="btn">Book info</button></div>
+<div id="txt"></div>
+<div class="rbot"><button id="prev" class="btn">Previous</button><span id="pos"></span><button id="next" class="btn pri">Next chapter</button></div>
+</div>
+<div id="selbar" hidden></div>
+<div id="toast" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const LOGO='data:image/png;base64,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';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const CATS=[['fandom','Fandoms'],['relationship','Ships'],['character','Characters'],['additional','Tags'],['rating','Rating'],['warning','Warnings'],['category','Category']];
+const MAP={rating:'rating','archive warning':'warning','archive warnings':'warning',category:'category',fandom:'fandom',fandoms:'fandom',relationship:'relationship',relationships:'relationship',character:'character',characters:'character','additional tags':'additional','additional tag':'additional'};
+const ST=['to read','reading','read'];
+let db=null,fics=[],cur=null,curCol='',curSer='',idx=new Map(),saveT;
+const S={q:'',inc:new Set(),exc:new Set(),st:'',min:'',max:'',sort:'added',col:'',cf:''},TQ={};
+
+/* ---------- storage ---------- */
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ficlib',1);r.onupgradeneeded=()=>r.result.createObjectStore('fics',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+const dbOp=(m,f)=>new Promise(res=>{if(!db)return res();try{const t=db.transaction('fics',m),q=f(t.objectStore('fics'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res()}catch(e){res()}});
+const put=f=>{const{keys,...r}=f;return dbOp('readwrite',s=>s.put(r))};
+const del=id=>dbOp('readwrite',s=>s.delete(id));
+function saveSoon(f){clearTimeout(saveT);saveT=setTimeout(()=>put(f),400)}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+
+/* ---------- parsing ---------- */
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let e=u8.length-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw Error('not a zip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+  for(let i=0;i<n;i++){
+    const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    files[name]=async()=>{const s=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=u8.subarray(s,s+cs);
+      if(m===0)return dec.decode(d);
+      const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(d);w.close();
+      return dec.decode(await new Response(ds.readable).arrayBuffer())};
+  }
+  return files;
+}
+const html=s=>new DOMParser().parseFromString(s,'text/html');
+function getMeta(doc){
+  const tags={};CATS.forEach(([c])=>tags[c]=[]);let words=0,total='',lang='',series=[];
+  doc.querySelectorAll('dl.tags > dt').forEach(dt=>{
+    const dd=dt.nextElementSibling;if(!dd)return;
+    const lab=dt.textContent.replace(':','').trim().toLowerCase(),k=MAP[lab],txt=dd.textContent;
+    if(k){const a=[...dd.querySelectorAll('a')].map(x=>x.textContent.trim());
+      (a.length?a:txt.split(',').map(s=>s.trim())).filter(Boolean).forEach(t=>{if(!tags[k].some(x=>x.toLowerCase()===t.toLowerCase()))tags[k].push(t)})}
+    else if(lab==='stats'){const w=txt.match(/Words:\s*([\d,]+)/i),c=txt.match(/Chapters:\s*(\d+)\s*\/\s*(\S+)/i);
+      if(w)words=+w[1].replace(/,/g,'');if(c)total=c[1]===c[2]?'done':'wip'}
+    else if(lab==='language')lang=txt.trim();
+    else if(lab==='series'){const an=[...dd.querySelectorAll('a')].map(x=>x.textContent.trim()).filter(Boolean),pm=[...txt.matchAll(/Part\s+(\d+)\s+of/gi)];(an.length?an:[txt.replace(/Part\s+\d+\s+of/gi,'').trim()]).filter(Boolean).forEach((n,i)=>series.push({name:n,part:pm[i]?+pm[i][1]:0}))}
+  });
+  const sm=doc.querySelector('blockquote.userstuff');
+  return{tags,words,complete:total!=='wip',lang,series,summary:sm?sm.textContent.trim():''};
+}
+function clean(h){
+  const d=html('<body>'+h);
+  d.querySelectorAll('script,style,link,iframe,object,embed,form,meta,base,img,.landmark').forEach(n=>n.remove());
+  d.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||a.name==='href'||a.name==='src')n.removeAttribute(a.name)})});
+  return d.body.innerHTML;
+}
+function chap(h,i){
+  const d=html('<body>'+h),hd=d.querySelector('h1,h2,h3:not(.landmark)');let title='';
+  if(hd){title=hd.textContent.trim().replace(/\s+/g,' ');hd.remove()}
+  return{title:title||('Chapter '+(i+1)),html:clean(d.body.innerHTML)};
+}
+async function parseEpub(file){
+  const z=await unzip(await file.arrayBuffer()),xml=s=>new DOMParser().parseFromString(s,'text/xml');
+  const opfPath=xml(await z['META-INF/container.xml']()).querySelector('rootfile').getAttribute('full-path');
+  const opf=xml(await z[opfPath]()),base=opfPath.includes('/')?opfPath.replace(/[^/]*$/,''):'',man={};
+  opf.querySelectorAll('manifest > item').forEach(i=>man[i.getAttribute('id')]=i.getAttribute('href'));
+  let md=null;const chs=[];
+  for(const r of opf.querySelectorAll('spine > itemref')){
+    const href=man[r.getAttribute('idref')];if(!href)continue;
+    const path=(base+decodeURIComponent(href)).replace(/[^/]+\/\.\.\//g,'');if(!z[path])continue;
+    const doc=html(await z[path]());
+    if(doc.querySelector('dl.tags')){if(!md)md=doc;continue}
+    if(doc.querySelector('nav')||(doc.body.textContent.trim().length<30))continue;
+    chs.push(chap(doc.body.innerHTML,chs.length));
+  }
+  const m=getMeta(md||html('<body>')),g=t=>(opf.getElementsByTagName(t)[0]||{}).textContent;
+  return fin({title:(g('dc:title')||'Untitled').trim(),author:(g('dc:creator')||'Unknown').trim(),...m,chapters:chs,src:'epub'});
+}
+async function parseHtml(file){
+  const doc=html(await file.text()),m=getMeta(doc),root=doc.querySelector('#chapters')||doc.body,src=root.innerHTML;
+  const re=/<h2\b[^>]*class=["'][^"']*\b(?:toc-heading|heading)\b[^"']*["'][^>]*>/gi,pos=[];let x;
+  while(x=re.exec(src))pos.push(x.index);
+  let chs;
+  if(pos.length)chs=pos.map((p,i)=>chap(src.slice(p,pos[i+1]),i));
+  else{const c=root.cloneNode(true);c.querySelectorAll('.meta,dl.tags').forEach(n=>n.remove());chs=[chap(c.innerHTML,0)]}
+  const t=doc.querySelector('.meta h1')||doc.querySelector('h1'),a=doc.querySelector('a[rel=author]');
+  return fin({title:t?t.textContent.trim():(doc.title||file.name).split(' - ')[0],author:a?a.textContent.trim():'Unknown',...m,chapters:chs,src:'html'});
+}
+function fin(f){
+  if(!f.chapters.length)throw Error('no text found');
+  if(!f.words)f.words=f.chapters.reduce((n,c)=>n+c.html.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length,0);
+  f.id=(f.title+'|'+f.author).toLowerCase();f.status='to read';f.p={ch:0,y:0};f.added=Date.now();f.cols=[];return f;
+}
+async function importFiles(list){
+  const files=[...list];let ok=0,bad=[];
+  for(let i=0;i<files.length;i++){
+    const f=files[i];$('#msg').textContent=`Importing ${i+1} of ${files.length}…`;
+    try{
+      const n=f.name.toLowerCase(),fic=n.endsWith('.epub')?await parseEpub(f):await parseHtml(f),old=fics.find(x=>x.id===fic.id);
+      if(old){fic.status=old.status;fic.p=old.p;fic.added=old.added;fic.cols=old.cols||[];fic.note=old.note;fic.reads=old.reads;fic.fav=old.fav;fics=fics.filter(x=>x!==old)}
+      keys(fic);fics.push(fic);await put(fic);ok++;
+    }catch(e){bad.push(f.name)}
+  }
+  $('#msg').textContent=(ok?`Added ${ok} fic${ok>1?'s':''}. `:'')+(bad.length?`Couldn't read: ${bad.join(', ')}`:'');
+  $('#file2').value='';normTags();buildIdx();render();
+}
+
+/* ---------- tags & filters ---------- */
+function keys(f){f.keys=new Set();CATS.forEach(([c])=>f.tags[c].forEach(t=>f.keys.add(c+':'+t.toLowerCase())))}
+function buildIdx(){idx=new Map();fics.forEach(f=>CATS.forEach(([c])=>f.tags[c].forEach(t=>{const k=c+':'+t.toLowerCase(),e=idx.get(k)||{c,l:t,n:0};e.n++;idx.set(k,e)})))}
+const lab=k=>(idx.get(k)||{l:k.split(':').slice(1).join(':')}).l;
+function vis(){
+  const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return fics.filter(f=>{
+    if(S.st&&f.status!==S.st)return false;if(S.col&&!(f.cols||[]).includes(S.col))return false;if(S.cf==='done'&&!f.complete)return false;if(S.cf==='wip'&&f.complete)return false;
+    if(S.min&&f.words<+S.min)return false;if(S.max&&f.words>+S.max)return false;
+    for(const k of S.inc)if(!f.keys.has(k))return false;
+    for(const k of S.exc)if(f.keys.has(k))return false;
+    if(q.length){const h=(f.title+' '+f.author+' '+f.summary+' '+(f.series||[]).map(s=>s.name).join(' ')+' '+[...f.keys].map(k=>k.split(':').slice(1).join(':')).join(' ')).toLowerCase();return q.every(w=>h.includes(w))}
+    return true;
+  }).sort((a,b)=>S.sort==='title'?a.title.localeCompare(b.title):S.sort==='words'?b.words-a.words:b.added-a.added);
+}
+const cstate=k=>S.inc.has(k)?'inc':S.exc.has(k)?'exc':'';
+function cycle(k){if(S.inc.has(k)){S.inc.delete(k);S.exc.add(k)}else if(S.exc.has(k))S.exc.delete(k);else S.inc.add(k)}
+function fillChips(c){
+  const tq=(TQ[c]||'').toLowerCase();
+  let l=[...idx.entries()].filter(([k,e])=>e.c===c&&(tq?e.l.toLowerCase().includes(tq):(!['fandom','relationship','character','additional'].includes(c)||S.inc.has(k)||S.exc.has(k)))).sort((a,b)=>b[1].n-a[1].n);
+  const n=l.length;l=l.slice(0,tq?80:20);
+  $('#ch-'+c).innerHTML=l.map(([k,e])=>`<button class="chip ${cstate(k)}" data-k="${esc(k)}">${esc(e.l)}<i>${e.n}</i></button>`).join('')+(n>l.length?`<div class="s">${n-l.length} more — type above to search</div>`:'');
+}
+function openFlt(){
+  let h=`<div class="row"><select id="fst"><option value="">Any status</option>${ST.map(s=>`<option ${S.st===s?'selected':''}>${s}</option>`).join('')}</select><input id="fmin" type="number" inputmode="numeric" placeholder="Min words" value="${S.min}"><input id="fmax" type="number" inputmode="numeric" placeholder="Max words" value="${S.max}"></div>
+  <select id="fcf" style="width:100%;margin-top:8px"><option value="">Complete and in progress</option><option value="done" ${S.cf==='done'?'selected':''}>Complete only</option><option value="wip" ${S.cf==='wip'?'selected':''}>In progress only</option></select>
+  <p class="s">Tap a tag to include it, tap again to exclude it, once more to clear.</p>`;
+  [CATS[4],CATS[6],CATS[0],CATS[1],CATS[2],CATS[3]].forEach(([c,n])=>{if(c==='rating'||c==='category'){const rs=[...idx.entries()].filter(([k,e])=>e.c===c);if(rs.length)h+=`<h3>${n}</h3><select class="fdd" data-c="${c}" style="width:100%"><option value="">Any ${n.toLowerCase()}</option>${rs.map(([k,e])=>`<option value="${esc(k)}" ${S.inc.has(k)?'selected':''}>${esc(e.l)} (${e.n})</option>`).join('')}</select>`}else if([...idx.values()].some(e=>e.c===c))h+=`<h3>${n}</h3><input class="tq" data-c="${c}" placeholder="Type to find ${n.toLowerCase()}" value="${esc(TQ[c]||'')}"><div id="ch-${c}"></div>`});
+  h+=tagMgr()+`<button id="fdone" class="btn pri" style="width:100%;margin-top:14px">Show ${vis().length} fics</button><button id="fclr" class="btn" style="width:100%;margin-top:8px">Clear all filters</button>`;
+  $('#flt').innerHTML=h;$('#flt').hidden=false;$('#list').hidden=true;
+  CATS.forEach(([c])=>{if($('#ch-'+c))fillChips(c)});
+}
+function closeFlt(){$('#flt').hidden=true;$('#list').hidden=false;render()}
+function clearAll(){S.inc.clear();S.exc.clear();S.st=S.min=S.max=S.q=S.cf='';$('#q').value='';for(const k in TQ)delete TQ[k]}
+
+/* ---------- library view ---------- */
+function render(){
+  const l=vis(),a=[...S.inc].map(k=>[k,'inc']).concat([...S.exc].map(k=>[k,'exc']));
+  $('#act').innerHTML=a.map(([k,s])=>`<button class="chip ${s}" data-x="${esc(k)}">${s==='exc'?'not ':''}${esc(lab(k))} ✕</button>`).join('')+(a.length||S.st||S.cf||S.min||S.max?'<button class="chip" data-x="*">Clear all</button>':'');
+  $('#list').innerHTML=!fics.length?'<div class="empty"><p><b>Your library is empty.</b></p><p>Tap “Import fics” and pick the EPUB or HTML files you downloaded from AO3. Tags, word counts and chapters are read automatically.</p></div>'
+   :!l.length?'<div class="empty">No fics match these filters.</div>'
+   :l.map(f=>`<div class="card" data-id="${esc(f.id)}"><div class="t">${esc(f.title)}</div><div class="s">${esc(f.author)} · ${f.words.toLocaleString()} words · ${f.chapters.length} ch${f.complete?'':' · in progress'}</div><div class="s">${esc(f.tags.fandom.join(', '))}</div>${f.tags.relationship.length?`<div class="s ac">${esc(f.tags.relationship.slice(0,2).join(' · '))}</div>`:''}<span class="st ${f.status.replace(' ','')}">${f.status}</span></div>`).join('');
+}
+
+/* ---------- collections ---------- */
+function colList(){let a=[];try{a=JSON.parse(ls.get('cols')||'[]')}catch(e){}fics.forEach(f=>(f.cols||[]).forEach(c=>{if(!a.includes(c))a.push(c)}));return a.sort((x,y)=>x.localeCompare(y))}
+function saveCols(a){ls.set('cols',JSON.stringify(a))}
+function addCol(n){n=n.trim().slice(0,40);if(!n)return false;if(n.toLowerCase()==='favorites'){toast('Favorites already exists');return false}const a=colList(),m=a.find(x=>x.toLowerCase()===n.toLowerCase());if(m)return m;a.push(n);saveCols(a);return n}
+function cardOf(f){return `<div class="card" data-id="${esc(f.id)}"><div class="t">${esc(f.title)}</div><div class="s">${esc(f.author)} · ${f.words.toLocaleString()} words · ${f.chapters.length} ch${f.complete?'':' · in progress'}</div><div class="s">${esc(f.tags.fandom.join(', '))}</div>${f.tags.relationship.length?`<div class="s ac">${esc(f.tags.relationship.slice(0,2).join(' · '))}</div>`:''}<span class="st ${f.status.replace(' ','')}">${f.status}</span></div>`}
+function drawColv(){
+  const a=[FAV].concat(colList().filter(x=>x!==FAV)),mem=c=>fics.filter(f=>c===FAV?f.fav:(f.cols||[]).includes(c));
+  $('#colv').innerHTML=`<div class="brand" style="margin-top:8px">Nuby’s Nest</div><h1 style="padding:0 0 10px">Collections</h1><div class="row" style="margin-bottom:12px"><input id="cni" placeholder="New collection name" maxlength="40"><button id="cmk" class="btn pri">Create</button></div>`+(a.length?a.map(c=>{const m=mem(c);return `<div class="card" data-cv="${esc(c)}" style="margin-bottom:10px"><div class="t">${esc(c===FAV?'♥ Favorites':cl(c))}</div><div class="s">${m.length} fic${m.length===1?'':'s'}</div>${m.length?`<div class="s">${esc(m.slice(0,3).map(f=>f.title).join(' · '))}${m.length>3?' …':''}</div>`:''}</div>`}).join(''):`<div class="empty"><p><b>No collections yet.</b></p><p>Open any fic and add it to a collection, or create one above.</p></div>`);
+}
+function drawColx(){
+  const m=fics.filter(f=>curCol===FAV?f.fav:(f.cols||[]).includes(curCol)).sort((a,b)=>b.added-a.added);
+  $('#colxh').innerHTML=`<button id="xback" class="btn">Back to collections</button><h1 style="padding-top:12px">${esc(curCol===FAV?'♥ Favorites':cl(curCol))}</h1><p class="s">${m.length} fic${m.length===1?'':'s'}</p><div style="margin:8px 0 10px"><button class="chip ${CV==='shelf'?'inc':''}" data-cv2="shelf">Bookshelf</button><button class="chip ${CV==='list'?'inc':''}" data-cv2="list">List</button></div>${curCol===FAV?'':(RN?`<div class="row" style="margin:8px 0"><input id="rnin" maxlength="40" value="${esc(curCol)}"><button id="rnsv" class="btn pri">Save</button></div>`:'<button id="rnb" class="btn" style="margin-right:8px">Rename</button>')+'<button id="cdelx" class="btn" style="color:var(--exc)">Delete collection</button>'}`;
+  $('#colxl').innerHTML=m.length?(CV==='shelf'?shelves(m):m.map(cardOf).join('')):(curCol===FAV?'<div class="empty">No favorites yet. Open a fic and tap Add to favorites.</div>':'<div class="empty">Nothing here yet. Open a fic and add it to this collection.</div>');decorate($('#colxl'));
+}
+function togCol(f,n){f.cols=f.cols||[];const i=f.cols.indexOf(n);i<0?f.cols.push(n):f.cols.splice(i,1);put(f)}
+
+/* ---------- detail ---------- */
+function openDet(f){DF=location.hash.slice(1);ET=false;cur=f;location.hash='detail';drawDet()}
+function drawDet(){
+  const f=cur,p=f.p||{ch:0,y:0},resume=p.ch>0||p.y>80;
+  $('#det').innerHTML=`<div style="padding:10px 0"><button id="dback" class="btn">${DF==='collection'?'Back to collection':DF==='series'?'Back to series':DF==='reader'?'Back to reading':'Back to library'}</button></div>
+  <h1>${esc(f.title)}</h1><p class="s">by ${esc(f.author)} · ${f.words.toLocaleString()} words · ${f.chapters.length} chapter${f.chapters.length>1?'s':''}${f.complete?'':' · in progress'}</p>
+  ${(f.series||[]).length?`<div style="margin-bottom:10px">${f.series.map(s=>`<button class="chip" data-sv="${esc(s.name)}">${s.part?'Part '+s.part+' of ':''}${esc(s.name)}</button>`).join('')}</div>`:''}<button id="dfav" class="btn" style="margin-bottom:10px">${f.fav?'♥ Favorite':'♡ Add to favorites'}</button><div class="row"><select id="dst">${ST.map(s=>`<option ${f.status===s?'selected':''}>${s}</option>`).join('')}</select><button id="dread" class="btn pri">${resume?'Continue, chapter '+(p.ch+1):'Start reading'}</button></div>
+  <label class="btn" style="display:block;text-align:center;margin-top:8px">Update with a newer file<input id="dupd" type="file" accept=".epub,.html,.htm" hidden></label>
+  ${f.status==='read'||f.reads?`<h3>Times read</h3><div class="row"><input id="drd" type="number" min="0" inputmode="numeric" placeholder="Times read" value="${f.reads||''}"></div>`:''}
+  <h3>Notes</h3><textarea id="dnote" rows="4" placeholder="Private notes about this fic">${esc(f.note||'')}</textarea>
+  <h3>Collections</h3>${(f.cols||[]).map(c=>`<button class="chip inc" data-fc="${esc(c)}">${esc(c)} ✕</button>`).join('')}<select id="dcsel" style="width:100%;margin:6px 0"><option value="">Add to an existing collection…</option>${colList().filter(c=>!(f.cols||[]).includes(c)).map(c=>`<option>${esc(c)}</option>`).join('')}</select><div class="row" style="margin-top:6px"><input id="dcn" placeholder="New collection name" maxlength="40"><button id="dca" class="btn">Add</button></div>
+  ${f.summary?`<h3>Summary</h3><div class="sum">${esc(f.summary)}</div>`:''}
+  ${CATS.map(([c,n])=>f.tags[c].length?`<h3>${n}</h3>`+f.tags[c].map(t=>`<button class="chip" data-tg="${esc(c+':'+t.toLowerCase())}">${esc(t)}</button>`).join(''):'').join('')}
+  <p class="s">Tap any tag to browse everything else with it.</p>
+  ${ET?`<h3>Edit tags</h3><p class="s">Separate tags with commas.</p>${CATS.map(([c,n])=>`<h3 style="font-size:.85rem;margin:10px 0 4px">${n}</h3><textarea class="etx" data-c="${c}" rows="2">${esc(f.tags[c].join(', '))}</textarea>`).join('')}<button id="etsv" class="btn pri" style="margin-top:10px">Save tags</button>`:''}<div style="margin-top:18px"><button id="etb" class="btn" style="margin-right:8px">${ET?'Cancel':'Edit tags'}</button><button id="ddel" class="btn" style="color:var(--exc)">Delete from library</button></div>`;
+}
+
+async function updateFic(file){
+  try{
+    const old=cur,nf=file.name.toLowerCase().endsWith('.epub')?await parseEpub(file):await parseHtml(file);
+    nf.id=old.id;nf.status=old.status;nf.added=old.added;nf.cols=old.cols||[];nf.note=old.note;nf.reads=old.reads;nf.fav=old.fav;
+    nf.p={ch:Math.min((old.p&&old.p.ch)||0,nf.chapters.length-1),y:(old.p&&old.p.y)||0};
+    fics=fics.map(x=>x===old?nf:x);keys(nf);cur=nf;normTags();await put(nf);buildIdx();drawDet();
+    const d=nf.chapters.length-old.chapters.length;
+    toast(d>0?`Updated: ${d} new chapter${d>1?'s':''}`:'Updated');
+  }catch(e){toast('Couldn’t read that file')}
+}
+
+/* ---------- reader ---------- */
+function openRd(resume){
+  const f=cur;if(!resume)f.p={ch:0,y:0};
+  if(f.status==='to read')f.status='reading';
+  $('#csel').innerHTML=f.chapters.map((c,i)=>`<option value="${i}">${i+1}. ${esc(c.title)}</option>`).join('');
+  $('#rmpanel').hidden=true;location.hash='reader';showCh(f.p.ch,f.p.y);
+}
+function showCh(i,y=0){
+  const f=cur;i=Math.max(0,Math.min(f.chapters.length-1,i));f.p={ch:i,y,f:(f.p&&f.p.ch===i&&f.p.f)||0};
+  const c=f.chapters[i];$('#txt').innerHTML=`<h2 class="ct">${esc(c.title)}</h2>`+c.html;
+  $('#csel').value=i;$('#pos').textContent=`${i+1} / ${f.chapters.length}`;$('#prev').disabled=i===0;
+  $('#next').textContent=i===f.chapters.length-1?'Finish':'Next chapter';
+  f.lr=Date.now();scrollTo(0,y);put(f);
+}
+function setFs(d){const v=Math.max(14,Math.min(30,(+ls.get('fs')||14)+d));ls.set('fs',v);document.documentElement.style.setProperty('--fs',v+'px')}
+
+/* ---------- routing & events ---------- */
+function route(){
+  if(LV)SY[LV]=Math.round(scrollY);let h=location.hash.slice(1),v=h==='library'?'lib':h===''?'home':h;if((v==='detail'||v==='reader')&&!cur)v='lib';if(v==='collection'&&!curCol)v='collections';if(v==='series'&&!curSer)v='lib';if(!['lib','detail','reader','collections','collection','stats','series','home','upload','reading'].includes(v))v='home';
+  $('#lib').hidden=v!=='lib';$('#det').hidden=v!=='detail';$('#rd').hidden=v!=='reader';$('#colv').hidden=v!=='collections';$('#colx').hidden=v!=='collection';$('#stv').hidden=v!=='stats';$('#srx').hidden=v!=='series';const tb=['lib','collections','stats','home','upload','reading','detail','collection','series'].includes(v);$('#tabs').hidden=!tb;document.body.classList.toggle('tb',tb);document.body.classList.toggle('rdr',v==='reader');const at=v==='detail'?(DF==='collection'?'collections':(DF===''||DF==='reading')?'home':'lib'):v==='collection'?'collections':v==='series'?'lib':v;$('#t-st').classList.toggle('on',at==='stats');$('#t-home').classList.toggle('on',at==='home'||at==='reading');$('#t-lib').classList.toggle('on',at==='lib');$('#t-up').classList.toggle('on',at==='upload');$('#t-col').classList.toggle('on',at==='collections');$('#hv').hidden=v!=='home';$('#upv').hidden=v!=='upload';$('#rav').hidden=v!=='reading';
+  if(v!=='lib')endSel();if(v==='lib'){render();} if(v==='collections')drawColv();if(v==='stats')drawStats();if(v==='home')drawHome();if(v==='reading')drawRav();if(v==='series')drawSrx(); if(v==='collection')drawColx(); if(v==='detail')drawDet(); if(v==='reader')scrollTo(0,(cur&&cur.p&&cur.p.y)||0);else scrollTo(0,v==='detail'?0:(SY[vk(v)]||0));LV=vk(v);
+}
+addEventListener('hashchange',route);
+addEventListener('scroll',()=>{if(cur&&!$('#rd').hidden){cur.p.y=Math.round(scrollY);cur.p.f=Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));saveSoon(cur)}},{passive:true});
+
+$('#q').oninput=e=>{S.q=e.target.value;render()};
+$('#sort').onchange=e=>{S.sort=e.target.value;render()};
+$('#fb').onclick=()=>$('#flt').hidden?openFlt():closeFlt();
+$('#rback').onclick=()=>{put(cur);history.back()};
+$('#csel').onchange=e=>showCh(+e.target.value);
+$('#prev').onclick=()=>showCh(cur.p.ch-1);
+$('#next').onclick=()=>{
+  if(cur.p.ch<cur.chapters.length-1)return showCh(cur.p.ch+1);
+  cur.status='read';cur.reads=(cur.reads||0)+1;cur.p={ch:0,y:0};put(cur);toast('Marked as read');history.back();
+};
+$('#fm').onclick=()=>setFs(-2);$('#fp').onclick=()=>setFs(2);
+$('#th').onclick=()=>{const r=document.documentElement,n=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';r.dataset.theme=n;ls.set('theme',n)};
+document.addEventListener('click',e=>{
+  if(LP){LP=false;return}const t=e.target.closest('button,.card');if(!t)return;
+  if(t.dataset.id){const f=fics.find(x=>x.id===t.dataset.id);if(f){if(sel){sel.has(f.id)?sel.delete(f.id):sel.add(f.id);render()}else openDet(f)}}
+  else if(t.dataset.k&&t.classList.contains('chip')&&!$('#flt').hidden){cycle(t.dataset.k);CATS.forEach(([c])=>{if($('#ch-'+c))fillChips(c)});$('#fdone').textContent=`Show ${vis().length} fics`}
+  else if(t.dataset.x){if(t.dataset.x==='*')clearAll();else{S.inc.delete(t.dataset.x);S.exc.delete(t.dataset.x)}render()}
+  else if(t.dataset.tg){S.inc.clear();S.exc.clear();S.inc.add(t.dataset.tg);location.hash='library';cur=null;route()}
+  else if(t.dataset.rs){cur=fics.find(x=>x.id===t.dataset.rs);if(cur)openRd(true)}
+  else if(t.id==='selb'){sel?endSel():startSel();render()}
+  else if(t.id==='selx'){endSel();render()}
+  else if(t.id==='selgo')selGo();
+  else if(t.id==='selread')selRead();
+  else if(t.id==='rmenu'){$('#rmpanel').hidden=!$('#rmpanel').hidden}
+  else if(t.id==='rinfo'){DF='reader';location.hash='detail'}
+  else if(t.id==='etb'){ET=!ET;drawDet()}
+  else if(t.id==='etsv')saveTags();
+  else if(t.id==='bkb')saveBackup();
+  else if(t.id==='bks')saveBackup(true);
+  else if(t.id==='pick'){const r=vis().filter(f=>f.status==='to read');if(!r.length)toast('No to-read fics match right now');else{openDet(r[Math.floor(Math.random()*r.length)]);toast('How about this one?')}}
+  else if(t.id==='tmgo')tagApply();
+  else if(t.dataset.cv!==undefined){curCol=t.dataset.cv;RN=false;location.hash='collection'}
+  else if(t.id==='xback'){history.back()}
+  else if(t.id==='t-home'){location.hash=''}
+  else if(t.id==='t-lib'){location.hash='library'}
+  else if(t.id==='t-up'){location.hash='upload'}
+  else if(t.id==='va'){location.hash='reading'}
+  else if(t.id==='rabk'){history.back()}
+  else if(t.id==='t-col'){location.hash='collections'}
+  else if(t.id==='t-st'){location.hash='stats'}
+  else if(t.id==='sx'){SX=!SX;drawStats()}
+  
+  
+  else if(t.dataset.sv!==undefined){curSer=t.dataset.sv;location.hash='series'}
+  else if(t.id==='dfav'){cur.fav=!cur.fav;put(cur);drawDet()}
+  else if(t.dataset.cv2){CV=t.dataset.cv2;ls.set('colview',CV);drawColx()}
+  else if(t.id==='sback'){history.back()}
+  
+  
+  else if(t.id==='cmk'){const n=addCol($('#cni').value);if(n)drawColv()}
+  else if(t.id==='rnb'){RN=true;drawColx();const i=$('#rnin');if(i){i.focus();i.select()}}
+  else if(t.id==='rnsv')renCol($('#rnin').value);
+  else if(t.id==='cdelx'){if(t.dataset.sure){const c=curCol;fics.forEach(f=>{if((f.cols||[]).includes(c)){f.cols=f.cols.filter(x=>x!==c);put(f)}});saveCols(colList().filter(x=>x!==c));curCol='';history.back()}else{t.dataset.sure=1;t.textContent='Tap again to delete'}}
+  else if(t.dataset.fc!==undefined){togCol(cur,t.dataset.fc);drawDet()}
+  else if(t.id==='dca'){const n=addCol($('#dcn').value);if(n){if(!(cur.cols||[]).includes(n))togCol(cur,n);drawDet()}}
+  else if(t.id==='fdone')closeFlt();
+  else if(t.id==='fclr'){clearAll();openFlt()}
+  else if(t.id==='dback'){history.back()}
+  else if(t.id==='dread')openRd(cur.p&&(cur.p.ch>0||cur.p.y>80));
+  else if(t.id==='ddel'){if(t.dataset.sure){const id=cur.id;fics=fics.filter(x=>x.id!==id);del(id);buildIdx();cur=null;location.hash='library';toast('Deleted')}else{t.dataset.sure=1;t.textContent='Tap again to delete'}}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='dnote'){cur.note=t.value;saveSoon(cur)}
+  else if(t.classList.contains('tq')){TQ[t.dataset.c]=t.value;fillChips(t.dataset.c)}
+  else if(t.id==='fmin'){S.min=t.value;$('#fdone').textContent=`Show ${vis().length} fics`}
+  else if(t.id==='fmax'){S.max=t.value;$('#fdone').textContent=`Show ${vis().length} fics`}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='rst'&&e.target.files[0])restoreBackup(e.target.files[0]);
+  if(e.target.id==='dcsel'&&e.target.value){togCol(cur,e.target.value);drawDet()}
+  if(e.target.classList.contains('fdd')){const c=e.target.dataset.c;[...S.inc].forEach(k=>{if(k.startsWith(c+':'))S.inc.delete(k)});if(e.target.value)S.inc.add(e.target.value);$('#fdone').textContent='Show '+vis().length+' fics'}
+  if(e.target.id==='fcf'){S.cf=e.target.value;$('#fdone').textContent='Show '+vis().length+' fics'}
+  if(e.target.id==='fst'){S.st=e.target.value;$('#fdone').textContent=`Show ${vis().length} fics`}
+  if(e.target.id==='dst'){cur.status=e.target.value;if(cur.status==='read'&&!cur.reads)cur.reads=1;put(cur);drawDet()}
+  
+  if(e.target.id==='drd'){cur.reads=Math.max(0,parseInt(e.target.value)||0);put(cur)}
+  
+  
+  
+  if(e.target.id==='dupd'&&e.target.files[0])updateFic(e.target.files[0]);
+});
+
+/* ---------- progress, selection, tag cleanup ---------- */
+let sel=null,TM={};try{TM=JSON.parse(ls.get('tagmap')||'{}')}catch(e){}
+const ds=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fd=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const pct=f=>f.status==='read'?100:f.chapters.length===1?Math.round(((f.p&&f.p.f)||0)*100):Math.round(((f.p&&f.p.ch)||0)/f.chapters.length*100);
+function decorate(box){box.querySelectorAll('.card[data-id]').forEach(c=>{const f=fics.find(x=>x.id===c.dataset.id);if(!f)return;if(sel&&sel.has(f.id))c.classList.add('sel');if(f.status!=='to read'){const n=pct(f);c.insertAdjacentHTML('beforeend',`<div class="s">${f.status==='read'?'Finished'+((f.reads||0)>1?' · read '+f.reads+' times':''):`Chapter ${((f.p&&f.p.ch)||0)+1} of ${f.chapters.length} · ${n}%`}</div><div class="pg"><i style="width:${n}%"></i></div>`)}})}
+const _render=render;render=function(){_render();decorate($('#list'));if(sel){const e=$('#selct');if(e)e.textContent=sel.size+' selected'}};
+function startSel(){document.body.classList.add('sel');sel=new Set();$('#selb').textContent='Cancel';const b=$('#selbar');b.hidden=false;b.innerHTML=`<span id="selct" class="s" style="width:100%">0 selected</span><select id="selcol"><option value="">Choose collection</option>${colList().map(c=>`<option>${esc(c)}</option>`).join('')}</select><input id="selnew" placeholder="or new name" maxlength="40"><button id="selgo" class="btn pri">Add</button><button id="selread" class="btn">Read</button><button id="selx" class="btn">Cancel</button>`}
+function endSel(){document.body.classList.remove('sel');sel=null;$('#selb').textContent='Select';$('#selbar').hidden=true}
+function selGo(){let n=$('#selnew').value.trim();n=n?addCol(n):$('#selcol').value;if(!n||!sel.size)return toast('Pick fics and a collection');const c=sel.size;fics.forEach(f=>{if(sel.has(f.id)&&!(f.cols||[]).includes(n)){f.cols=(f.cols||[]).concat(n);put(f)}});toast(`Added ${c} to ${n}`);endSel();render()}
+const nk=t=>{const s=t.toLowerCase().replace(/[\u2010-\u2015_-]+/g,' ').replace(/[^\p{L}\p{N}\/& ]/gu,'').replace(/\s+/g,' ').trim();return s||t.toLowerCase()};
+const ck=(c,t)=>c+':'+nk(t);
+function normTags(){
+  const cnt={},auto={};
+  fics.forEach(f=>CATS.forEach(([c])=>f.tags[c].forEach(t=>{const k=ck(c,t),o=cnt[k]=cnt[k]||{};o[t]=(o[t]||0)+1})));
+  for(const k in cnt)auto[k]=Object.entries(cnt[k]).sort((a,b)=>b[1]-a[1])[0][0];
+  const res=(c,t)=>{let l=t,k=ck(c,t);if(TM[k]){for(let g=0;g<5&&TM[k];g++){l=TM[k];const k2=ck(c,l);if(k2===k)break;k=k2}return l}return auto[k]||t};
+  let n=0;
+  fics.forEach(f=>{let ch=false;CATS.forEach(([c])=>{const a=[];f.tags[c].forEach(t=>{const r=res(c,t);if(r!==t)ch=true;if(!a.some(x=>x.toLowerCase()===r.toLowerCase()))a.push(r);else ch=true});f.tags[c]=a});if(ch){n++;keys(f);put(f)}});
+  return n;
+}
+function tagMgr(){const u=[...new Set([...idx.values()].map(e=>e.l))].slice(0,3000);return `<h3>Rename or merge tags</h3><p class="s">Type a tag, then the name it should have. If the new name is a tag you already have, the two are merged. Spellings like “enemies-to-lovers” and “Enemies to Lovers” are merged automatically.</p><datalist id="tmdl">${u.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><input class="tq" id="tmA" list="tmdl" placeholder="Tag to change"><input class="tq" id="tmB" placeholder="New name"><button id="tmgo" class="btn">Apply</button>`}
+function tagApply(){
+  const a=$('#tmA').value.trim(),b=$('#tmB').value.trim();if(!a||!b)return toast('Fill in both boxes');
+  let hit=0;CATS.forEach(([c])=>{if(fics.some(f=>f.tags[c].some(t=>ck(c,t)===ck(c,a)))){TM[ck(c,a)]=b;TM[ck(c,b)]=b;hit++}});
+  if(!hit)return toast('No tag called “'+a+'”');
+  ls.set('tagmap',JSON.stringify(TM));const n=normTags();buildIdx();
+  [S.inc,S.exc].forEach(s=>[...s].forEach(k=>{if(!idx.has(k))s.delete(k)}));
+  openFlt();toast(`Updated ${n} fic${n==1?'':'s'}`);
+}
+
+/* ---------- extras ---------- */
+
+
+const cl=c=>c;
+
+
+
+function renCol(n){
+  n=n.trim().slice(0,40);const old=curCol;
+  if(!n)return toast('Enter a name');
+  if(n.toLowerCase()==='favorites')return toast('That name is reserved');
+  if(n===old){RN=false;return drawColx()}
+  const a=colList(),dup=a.find(x=>x.toLowerCase()===n.toLowerCase()&&x!==old);
+  if(dup)return toast('You already have “'+dup+'”');
+  fics.forEach(f=>{if((f.cols||[]).includes(old)){f.cols=f.cols.map(c=>c===old?n:c);put(f)}});
+  saveCols(a.filter(x=>x!==old).concat(n));curCol=n;RN=false;drawColx();toast('Renamed');
+}
+
+/* ---------- tags editor and long-press ---------- */
+function saveTags(){
+  document.querySelectorAll('.etx').forEach(t=>{const a=[];t.value.split(',').map(s=>s.trim()).filter(Boolean).forEach(x=>{if(!a.some(y=>y.toLowerCase()===x.toLowerCase()))a.push(x)});cur.tags[t.dataset.c]=a});
+  keys(cur);normTags();keys(cur);buildIdx();put(cur);ET=false;drawDet();toast('Tags saved');
+}
+let LP=false,lpT=0,lpX=0,lpY=0;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('#list .card[data-id]');if(!c||(e.button||0)>0)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{LP=true;if(!sel)startSel();sel.add(c.dataset.id);render();try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}},500)});
+document.addEventListener('pointermove',e=>{if(lpT&&(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10))clearTimeout(lpT)});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(lpT);if(LP)setTimeout(()=>{LP=false},350)}));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#list .card'))e.preventDefault()});
+
+/* ---------- small backup restore and bulk mark as read ---------- */
+async function restoreLight(d){
+  const m=$('#msg');let n=0,miss=0;
+  for(const r of d.fics){
+    if(!r||!r.id)continue;
+    const f=fics.find(x=>x.id===r.id);
+    if(!f){miss++;continue}
+    if(ST.includes(r.status))f.status=r.status;
+    if(r.p&&typeof r.p==='object')f.p=r.p;
+    if(!f.p||f.p.ch>=f.chapters.length)f.p={ch:0,y:0};
+    f.cols=Array.isArray(r.cols)?r.cols.filter(c=>typeof c==='string'):[];
+    f.note=r.note||'';f.reads=r.reads||0;f.fav=!!r.fav;if(r.lr)f.lr=r.lr;if(r.added)f.added=r.added;
+    if(r.tags&&typeof r.tags==='object')CATS.forEach(([c])=>{if(Array.isArray(r.tags[c]))f.tags[c]=r.tags[c].filter(t=>typeof t==='string')});
+    keys(f);await put(f);n++;
+  }
+  const x=d.extras||{};
+  if(Array.isArray(x.cols))saveCols([...new Set(colList().concat(x.cols.filter(c=>typeof c==='string'&&c.toLowerCase()!=='favorites')))]);
+  if(x.tagmap&&typeof x.tagmap==='object'){Object.assign(TM,x.tagmap);ls.set('tagmap',JSON.stringify(TM))}
+  if(x.colview==='list'||x.colview==='shelf'){CV=x.colview;ls.set('colview',CV)}
+  normTags();buildIdx();render();
+  m.textContent='Restored info for '+n+' fic'+(n===1?'':'s')+'.'+(miss?' '+miss+' fic'+(miss===1?'':'s')+' in the backup aren\u2019t in your library yet. Import their files first, then restore this backup again.':'');
+}
+function selRead(){
+  if(!sel||!sel.size)return toast('Pick some fics first');
+  let n=0;fics.forEach(f=>{if(sel.has(f.id)&&f.status!=='read'){f.status='read';if(!f.reads)f.reads=1;put(f);n++}});
+  toast(n?'Marked '+n+' as read':'Already marked as read');endSel();render();
+}
+
+/* ---------- backup and restore ---------- */
+async function backupBlob(light){
+  const parts=['{"app":"nubys-nest","version":1,"kind":"'+(light?'light':'full')+'","created":'+Date.now()+',"extras":'+JSON.stringify({cols:colList(),tagmap:TM,colview:CV})+',"fics":['];
+  fics.forEach((f,i)=>{const{keys:_k,...r0}=f;let r=r0;if(light){r={id:f.id,title:f.title,author:f.author,status:f.status,p:f.p,cols:f.cols||[],note:f.note||'',reads:f.reads||0,fav:!!f.fav,lr:f.lr||0,added:f.added,tags:f.tags,series:f.series||[]}}parts.push((i?',':'')+JSON.stringify(r))});
+  parts.push(']}');
+  return new Blob(parts,{type:'application/json'});
+}
+async function saveBackup(light){
+  const m=$('#msg');
+  try{
+    m.textContent='Preparing your backup\u2026';
+    const blob=await backupBlob(light),name='nubys-nest-'+(light?'small-':'')+'backup-'+ds(Date.now())+'.json';
+    let dl=null;
+    if(window.claude&&window.claude.use){try{dl=await window.claude.use('downloads')}catch(e){}}
+    if(dl){await dl.save({filename:name,data:blob});m.textContent='Backup saved. Copy it somewhere safe, like Google Drive.'}
+    else if(window.claude){m.textContent='Saving files isn\u2019t available in this view. Open the app in Chrome to back up.'}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);m.textContent='Backup created. Look for it in your Downloads folder and copy it somewhere safe, like Google Drive.'}
+  }catch(e){
+    m.textContent=e&&e.code==='declined'?'Backup cancelled.':e&&e.code==='host_unavailable'?'This app can\u2019t save files here. Open it in Chrome to back up.':'Couldn\u2019t save the backup.';
+  }
+}
+async function restoreBackup(file){
+  const m=$('#msg');
+  try{
+    m.textContent='Restoring\u2026';
+    const d=JSON.parse(await file.text());
+    if(!d||d.app!=='nubys-nest'||!Array.isArray(d.fics))throw 0;
+    if(d.kind==='light'){await restoreLight(d);const r0=$('#rst');if(r0)r0.value='';return}
+    let n=0;
+    for(const r of d.fics){
+      if(!r||!r.id||!r.title||!Array.isArray(r.chapters)||!r.tags)continue;
+      CATS.forEach(([c])=>{if(!Array.isArray(r.tags[c]))r.tags[c]=[]});
+      if(!ST.includes(r.status))r.status='to read';
+      if(!Array.isArray(r.series))r.series=[];
+      keys(r);fics=fics.filter(x=>x.id!==r.id);fics.push(r);await put(r);n++;
+    }
+    const x=d.extras||{};
+    if(Array.isArray(x.cols))saveCols([...new Set(colList().concat(x.cols.filter(c=>typeof c==='string'&&c.toLowerCase()!=='favorites')))]);
+    if(x.tagmap&&typeof x.tagmap==='object'){Object.assign(TM,x.tagmap);ls.set('tagmap',JSON.stringify(TM))}
+    if(x.colview==='list'||x.colview==='shelf'){CV=x.colview;ls.set('colview',CV)}
+    normTags();buildIdx();render();
+    m.textContent='Restored '+n+' fic'+(n===1?'':'s')+' from the backup.';
+  }catch(e){m.textContent='That doesn\u2019t look like a Nuby\u2019s Nest backup file.'}
+  const r=$('#rst');if(r)r.value='';
+}
+
+/* ---------- bookshelf ---------- */
+const BK=[['#6b4a82','#f4e3ee'],['#5a3b70','#f4e3ee'],['#a98bbd','#2d1a38'],['#c9b0d8','#2d1a38'],['#8d6ba5','#fbeef4'],['#4a2f5c','#f4e3ee'],['#f3d9e3','#4a2f5c']];
+function shelves(m){
+  const W=($('#colxl').clientWidth||Math.min(innerWidth,736))-64,rows=[];let row=[],used=0;
+  m.forEach(f=>{const s=Math.sqrt(f.words/1000),w=30+Math.min(30,Math.round(s*1.5)),h=100+Math.min(70,Math.round(s*3));
+    if(row.length&&used+w+4>W){rows.push(row);row=[];used=0}
+    row.push({f,w,h});used+=w+4});
+  if(row.length)rows.push(row);
+  return '<div class="case">'+rows.map(r=>{let p=-1;return '<div class="shelf">'+r.map(({f,w,h})=>{let c=[...f.title].reduce((a,ch)=>a+ch.charCodeAt(0),0)%BK.length;if(c===p)c=(c+1)%BK.length;p=c;return `<button class="bk${f.status==='reading'?' rd':''}" data-id="${esc(f.id)}" title="${esc(f.title)}" style="width:${w}px;height:${h}px;background:${BK[c][0]}"><span style="color:${BK[c][1]}">${esc(f.title)}</span></button>`}).join('')+'</div>'}).join('')+'</div>';
+}
+addEventListener('resize',()=>{if(location.hash==='#collection')drawColx()});
+
+/* ---------- home ---------- */
+let CV=ls.get('colview')||'shelf',DF='',RN=false,LV='',ET=false;const SY={},vk=v=>v==='collection'?'collection:'+curCol:v==='series'?'series:'+curSer:v;const FAV='Favorites';
+const bh=t=>[...t].reduce((a,ch)=>a+ch.charCodeAt(0),0)%BK.length;
+const reading=()=>fics.filter(f=>f.status==='reading').sort((a,b)=>(b.lr||0)-(a.lr||0));
+const rcard=f=>`<div class="card rc" data-rs="${esc(f.id)}" style="margin-bottom:10px"><span class="th" style="background:${BK[bh(f.title)][0]}"></span><div class="bd"><div class="t" style="padding-right:0">${esc(f.title)}</div><div class="s">${esc(f.author)} · Chapter ${((f.p&&f.p.ch)||0)+1} of ${f.chapters.length}</div><div class="pg"><i style="width:${pct(f)}%"></i></div><div class="s">${pct(f)}% completed</div></div></div>`;
+function drawHome(){
+  const rl=reading(),st=(n,l)=>`<div class="stat"><div class="n">${n.toLocaleString()}</div><div class="s">${l}</div></div>`;
+  $('#hv').innerHTML=`<div class="hhd"><div><div class="brand">Nuby’s Nest</div><h1>Welcome back.</h1><p class="s" style="margin-top:4px">What are we reading today?</p></div><img class="logo" alt="" src="${LOGO}"></div><div class="stats">${st(fics.length,'Total stories')}${st(fics.filter(f=>f.fav).length,'Favorites')}${st(rl.length,'Currently reading')}${st(fics.filter(f=>f.status==='read').length,'Completed')}</div><div class="hh"><h3 style="margin:0;font-size:1.05rem">Continue reading</h3>${rl.length>5?'<button id="va">View all</button>':''}</div><div style="margin-top:10px">${rl.length?rl.slice(0,5).map(rcard).join(''):'<div class="empty">Nothing in progress yet. Open a fic from your Library and tap Start reading.</div>'}</div>`;
+}
+function drawRav(){
+  const rl=reading();
+  $('#rav').innerHTML=`<div style="padding:10px 0"><button id="rabk" class="btn">Back</button></div><h1>Currently reading</h1><p class="s" style="margin:4px 0 12px">${rl.length} in progress. Tap one to pick up where you left off.</p>${rl.map(rcard).join('')||'<div class="empty">Nothing in progress yet.</div>'}`;
+}
+
+$('#file2').onchange=e=>importFiles(e.target.files);
+
+/* ---------- series ---------- */
+function drawSrx(){
+  const sp=f=>((f.series||[]).find(s=>s.name===curSer)||{}).part||0,m=fics.filter(f=>(f.series||[]).some(s=>s.name===curSer)).sort((a,b)=>(sp(a)||99)-(sp(b)||99)||a.title.localeCompare(b.title));
+  $('#srxh').innerHTML=`<button id="sback" class="btn">Back</button><p class="s" style="margin:12px 0 0">Series</p><h1>${esc(curSer)}</h1><p class="s">${m.length} fic${m.length===1?'':'s'} in your library</p>`;
+  $('#srxl').innerHTML=m.length?m.map(cardOf).join(''):'<div class="empty">None of your fics are in this series.</div>';
+  decorate($('#srxl'));
+  $('#srxl').querySelectorAll('.card').forEach(c=>{const f=fics.find(x=>x.id===c.dataset.id);if(f&&sp(f))c.querySelector('.t').insertAdjacentHTML('beforebegin','<div class="s ac">Part '+sp(f)+'</div>')});
+}
+
+/* ---------- stats ---------- */
+let SX=false;
+const rd=f=>f.reads||(f.status==='read'?1:0);
+const cmp=n=>n>=1e9?(n/1e9).toFixed(1)+' B':n>=1e6?(n/1e6).toFixed(1)+' M':n>=1e4?(n/1e3).toFixed(1)+' K':n.toLocaleString();
+function drawStats(){
+  const rf=fics.filter(f=>rd(f)>=1),re=rf.reduce((n,f)=>n+rd(f)-1,0),w=rf.reduce((n,f)=>n+f.words,0),rw=rf.reduce((n,f)=>n+f.words*(rd(f)-1),0),fm=n=>SX?n.toLocaleString():cmp(n),big='font:700 2rem Georgia,serif',mn=Math.round((w+rw)/250),d=Math.floor(mn/1440),h=Math.floor(mn%1440/60),m=mn%60,tm=[d?d+(d==1?' day':' days'):'',d||h?h+(h==1?' hour':' hours'):'',m+(m==1?' minute':' minutes')].filter(Boolean).join(' ');
+  $('#stv').innerHTML=`<div class="brand" style="margin-top:8px">Nuby’s Nest</div><h1 style="padding:0 0 10px">Stats</h1><div class="card" style="margin-bottom:10px"><div class="s">Fics read</div><div style="${big}">${rf.length.toLocaleString()}</div><div class="s">Re-reads: ${re.toLocaleString()}</div></div><div class="card" id="sx"><div class="s">Words read</div><div style="${big}">${fm(w)}</div><div class="s">Words in re-reads: ${fm(rw)}</div><div class="s">${SX?'Tap to shorten':'Tap to see the full numbers'}</div></div><div class="card" style="margin-top:10px"><div class="s">Estimated reading time</div><div style="${big}">${tm}</div><div class="s">At about 250 words a minute, including re-reads</div></div>`;
+}
+
+/* ---------- start ---------- */
+(async()=>{
+  const th=ls.get('theme');if(th)document.documentElement.dataset.theme=th;
+  const fs=ls.get('fs');if(fs)document.documentElement.style.setProperty('--fs',fs+'px');
+  try{db=await openDB();fics=(await dbOp('readonly',s=>s.getAll()))||[];try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+  catch(e){$('#msg').textContent='Saving isn’t available in this browser mode, so your library will reset when you close the page.'}
+  fics.forEach(keys);normTags();buildIdx();location.hash='';route();
+})();
+</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script>
+</body></html>
